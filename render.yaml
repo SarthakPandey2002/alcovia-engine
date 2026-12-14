@@ -16,8 +16,8 @@ services:
         value: production
       - key: DATABASE_URL   # paste your Neon connection string in the Render dashboard (never commit it)
         sync: false
-      - key: ADMIN_TOKEN    # the password for the admin panel; choose a long random value in the dashboard
-        sync: false
+      # No ADMIN_TOKEN on purpose: this is a demo with MOCK providers, and reviewers must be able to open the admin panel.
+      # (To lock it down, add an ADMIN_TOKEN variable in Render: the admin pages then ask for it.)
       - key: RAZORPAY_WEBHOOK_SECRET   # random per deploy: the repo is public, so the demo default must never be used online
         generateValue: true
       # BASE_URL is optional: Render's own public address (RENDER_EXTERNAL_URL) is used for the links we send.
