@@ -1,0 +1,4 @@
+-- The parent welcome now states the real link lifetime ({{expires_in}}) and names the CRO.
+-- Only upgrades the template if nobody has edited it in the admin panel.
+update templates set text = E'Hi {{parent_name}}, welcome to Alcovia! Please complete {{student_name}}''s onboarding form here: {{link}} (link expires in {{expires_in}}). Your Alcovia contact is {{cro_name}}.', email_body = E'Hi {{parent_name}},\n\nWelcome to Alcovia! Please complete the onboarding form for {{student_name}}:\n{{link}}\n\nThis personal link expires in {{expires_in}} and works only for {{student_name}}. If you have any trouble, your Alcovia contact is {{cro_name}}.\n\nTeam Alcovia'
+ where key = 'parent_onboarding_link' and text = 'Hi {{parent_name}}, welcome to Alcovia! Please complete {{student_name}}''s onboarding form here: {{link}} (link expires in 72h)'

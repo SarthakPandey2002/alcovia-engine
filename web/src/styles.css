@@ -1,0 +1,46 @@
+:root { --bg:#f6f7f9; --card:#fff; --ink:#14181f; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; --ok:#0f8a4b; --warn:#b45309; --bad:#b91c1c; --info:#1d4ed8; }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+a { color:var(--brand); text-decoration:none; cursor:pointer } a:hover { text-decoration:underline }
+header.top { background:#111827; color:#fff; padding:10px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; position:sticky; top:0; z-index:5 }
+header.top h1 { font-size:16px; margin:0; letter-spacing:.3px }
+.clockbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto; font-size:13px }
+.clockbar .time { font-variant-numeric:tabular-nums; background:#1f2937; padding:4px 10px; border-radius:6px }
+.dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px }
+nav.tabs { display:flex; gap:2px; padding:0 20px; background:#fff; border-bottom:1px solid var(--line); overflow:auto }
+nav.tabs button { border:0; background:none; padding:12px 14px; cursor:pointer; font:inherit; color:var(--muted); border-bottom:2px solid transparent; white-space:nowrap }
+nav.tabs button.on { color:var(--brand); border-color:var(--brand); font-weight:600 }
+main { padding:20px; max-width:1300px; margin:0 auto }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px }
+.card h3 { margin:0 0 10px; font-size:14px }
+table { width:100%; border-collapse:collapse; background:var(--card) }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top }
+th { font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); font-weight:600; background:#fafafa }
+tr.click { cursor:pointer } tr.click:hover td { background:#f9fafb }
+.chip { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; background:#eef2ff; color:var(--brand); white-space:nowrap }
+.chip.ok { background:#dcfce7; color:var(--ok) } .chip.warn { background:#fef3c7; color:var(--warn) } .chip.bad { background:#fee2e2; color:var(--bad) }
+.chip.gray { background:#f3f4f6; color:#4b5563 } .chip.info { background:#dbeafe; color:var(--info) }
+button.btn { font:inherit; border:1px solid var(--line); background:#fff; padding:6px 12px; border-radius:7px; cursor:pointer }
+button.btn:hover { background:#f3f4f6 } button.btn.primary { background:var(--brand); border-color:var(--brand); color:#fff } button.btn.primary:hover { background:#4338ca }
+button.btn.danger { color:var(--bad) } button.btn.sm { padding:3px 9px; font-size:12px } button.btn:disabled { opacity:.5; cursor:default }
+header.top button.btn { background:#1f2937; border-color:#374151; color:#fff } header.top button.btn:hover { background:#374151 }
+input, select, textarea { font:inherit; padding:6px 9px; border:1px solid #d1d5db; border-radius:7px; background:#fff; width:100% }
+textarea { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12.5px }
+label { display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; font-weight:600 }
+.row { display:flex; gap:12px; flex-wrap:wrap } .row > * { flex:1; min-width:180px }
+.flex { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+.muted { color:var(--muted) } .small { font-size:12px } .mono { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px }
+.stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px } .stat b { display:block; font-size:22px }
+.err { background:#fee2e2; color:var(--bad); padding:8px 12px; border-radius:8px; margin:8px 0; white-space:pre-wrap }
+.okmsg { background:#dcfce7; color:var(--ok); padding:8px 12px; border-radius:8px; margin:8px 0 }
+.timeline { border-left:2px solid var(--line); margin-left:6px; padding-left:14px }
+.timeline .ev { margin-bottom:8px; position:relative } .timeline .ev::before { content:''; position:absolute; left:-20px; top:6px; width:8px; height:8px; border-radius:50%; background:var(--brand) }
+.bubble { background:#f3f4f6; border-radius:8px; padding:8px 10px; margin-top:4px; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; font-size:12.5px }
+/* a long link or sentence inside a table cell must wrap, not push the table off-screen (max-width:0 stops the cell from widening the table) */
+.wrapcell { max-width:0; overflow-wrap:anywhere }
+.public { max-width:520px; margin:40px auto; padding:0 16px } .public .card { padding:24px }
+.phone { max-width:400px; margin:24px auto; background:#fff; border:8px solid #111827; border-radius:28px; padding:20px; min-height:560px }
+.opt { display:block; width:100%; text-align:left; margin:6px 0; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; font:inherit; cursor:pointer }
+.opt.sel { border-color:var(--brand); background:#eef2ff } .opt:hover { border-color:var(--brand) }
+.callout { background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:10px 12px; margin:10px 0 }

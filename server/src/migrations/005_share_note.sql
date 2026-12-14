@@ -1,0 +1,3 @@
+-- When we hold no phone for the student, the parent's app message asks them to pass the link on ({{share_note}}).
+-- Only upgrades the template if nobody edited it in the admin panel.
+update templates set text = E'Thanks {{parent_name}}! Please install the Alcovia app for {{student_name}}: {{link}} {{share_note}}', email_body = E'Hi {{parent_name}},\n\nThank you for completing the form. Download the Alcovia app for {{student_name}} here:\n{{link}}\n\n{{share_note}}\n\nTeam Alcovia' where key = 'parent_app_link' and text = 'Thanks {{parent_name}}! Please install the Alcovia app for {{student_name}}: {{link}}';

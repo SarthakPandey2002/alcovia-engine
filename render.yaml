@@ -1,0 +1,21 @@
+# Render Blueprint: one web service (API + admin panel + student/parent pages), the database is Neon.
+# Region "ohio" is next to Neon's us-east-2, so every database query is fast.
+services:
+  - type: web
+    name: alcovia-engine
+    runtime: node
+    region: ohio
+    plan: free              # free sleeps after 15 min idle; use "starter" for the demo window if you want it always awake
+    buildCommand: npm --prefix server install && npm --prefix web install --include=dev && npm --prefix web run build
+    startCommand: npm --prefix server start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL   # paste your Neon connection string in the Render dashboard (never commit it)
+        sync: false
+      - key: ADMIN_TOKEN    # the password for the admin panel; choose a long random value in the dashboard
+        sync: false
+      # BASE_URL is optional: Render's own public address (RENDER_EXTERNAL_URL) is used for the links we send.
