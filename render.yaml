@@ -18,4 +18,6 @@ services:
         sync: false
       - key: ADMIN_TOKEN    # the password for the admin panel; choose a long random value in the dashboard
         sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET   # random per deploy: the repo is public, so the demo default must never be used online
+        generateValue: true
       # BASE_URL is optional: Render's own public address (RENDER_EXTERNAL_URL) is used for the links we send.
