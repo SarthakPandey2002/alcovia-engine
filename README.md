@@ -1,8 +1,10 @@
 # Alcovia – Zero-Touch Onboarding & Engagement Engine
 
-**Run:** `npm run setup && npm start` → <http://localhost:4000> (admin panel). Node 20+. **No database to install**: locally it uses an embedded real Postgres (PGlite); set `DATABASE_URL` to use any Postgres (e.g. Neon). `npm test` runs the suite.
+**Live:** <https://alcovia-engine-2zbr.onrender.com> (free tier: the first load can take ~50 s to wake). WhatsApp/SMS/email/Razorpay are mocked.
 
-**Demo:** *Simulators* → "Simulate successful payment" (delivered twice on purpose; only one student appears) → *Outbox* (click a message; links are clickable) → parent form → app link → "Open the app" → answer questions. The **fast-forward buttons** in the top bar (`+4h`, `→ next 8:00 AM`) show 4-hour reminders and quiet hours. Presets in *Simulators* trigger WhatsApp→SMS fallback, retries, invalid numbers, bounced email.
+**Run locally:** `npm run setup && npm start` → <http://localhost:4000> (admin panel). Node 20+. **No database to install**: locally it uses an embedded real Postgres (PGlite); set `DATABASE_URL` to use any Postgres (e.g. Neon). `npm test` runs the suite.
+
+**Demo:** *Simulators* → "Simulate successful payment" (delivered twice on purpose; only one student appears) → *Outbox* (click a message; links are clickable) → parent form → app link → "Open the app" → answer questions. The **fast-forward buttons** in the top bar (`+4h`, `→ next 8:00 AM`) show 4-hour reminders and quiet hours. Phone endings trigger failures: `9999` WhatsApp→SMS fallback, `5555` retries, `0000` invalid number.
 
 **Design:** Node/TypeScript/Fastify + Postgres + React; one process runs API and worker.
 - Stage is **derived** from an append-only `events` table (SQL view), never stored, so the panel can't drift from reality.
